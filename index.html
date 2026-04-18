@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nush Milliy Taom</title>
+    <style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: white; color: #333; }
+body.dark-mode { background: #1a1a2e; color: #eee; }
+.container { max-width: 1100px; margin: auto; padding: 0 20px; }
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; padding: 20px 0; border-bottom: 2px solid #f0a500;
+}
+.logo { font-size: 28px; font-weight: bold; color: #f0a500; }
+.nav-links { display: flex; list-style: none; gap: 25px; flex-wrap: wrap; }
+.nav-links a { text-decoration: none; color: #333; font-weight: 600; cursor: pointer; }
+body.dark-mode .nav-links a { color: #ddd; }
+.nav-links a:hover { color: #f0a500; }
+.dark-toggle, .admin-open {
+    background: #f0a500; border: none; padding: 8px 20px;
+    border-radius: 25px; cursor: pointer; font-weight: bold;
+}
+.dark-toggle:hover, .admin-open:hover { background: #d48f00; color: white; }
+.page { padding: 50px 0; border-bottom: 1px solid #ddd; }
+body.dark-mode .page { border-bottom-color: #333; }
+.page h2 {
+    font-size: 32px; margin-bottom: 25px; color: #f0a500;
+    border-left: 5px solid #f0a500; padding-left: 15px;
+}
+.card {
+    background: #f9f9f9; border-radius: 15px; padding: 20px;
+    margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+body.dark-mode .card { background: #252540; }
+.main-img { width: 100%; border-radius: 20px; margin: 15px 0; max-height: 350px; object-fit: cover; }
+.two-cols { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+.two-cols .card { flex: 1; }
+.food-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px; margin-top: 20px;
+}
+.food-item {
+    background: #f9f9f9; border-radius: 15px; padding: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+body.dark-mode .food-item { background: #252540; }
+.food-name-box {
+    width: 100%; height: 200px; background: linear-gradient(135deg, #f0a500, #d48f00);
+    border-radius: 12px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: bold; color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    text-align: center;
+    padding: 20px;
+    word-break: break-word;
+}
+body.dark-mode .food-name-box { background: linear-gradient(135deg, #d48f00, #b87a00); }
+.food-title {
+    font-size: 20px; font-weight: bold;
+    display: flex; justify-content: space-between; margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.price { color: #f0a500; font-weight: bold; }
+.filial-list { margin-left: 20px; line-height: 1.8; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+.big-phone { font-size: 22px; font-weight: bold; }
+input, textarea {
+    width: 100%; padding: 12px; margin: 8px 0;
+    border: 1px solid #ccc; border-radius: 10px; font-family: inherit;
+}
+body.dark-mode input, body.dark-mode textarea { background: #333; border-color: #555; color: white; }
+button { background: #f0a500; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: bold; }
+button:hover { background: #d48f00; }
+.social-links { display: flex; gap: 20px; margin-top: 15px; }
+.social-icon { width: 45px; height: 45px; object-fit: contain; }
+hr { margin: 15px 0; }
+footer { text-align: center; padding: 30px; background: #f5f5f5; margin-top: 20px; }
+body.dark-mode footer { background: #111; }
+.modal {
+    display: none; position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%; background: rgba(0,0,0,0.7);
+    z-index: 999; justify-content: center; align-items: center;
+}
+.modal-box {
+    background: white; width: 90%; max-width: 500px; padding: 25px;
+    border-radius: 20px; max-height: 80vh; overflow-y: auto;
+}
+body.dark-mode .modal-box { background: #1e1e2e; }
+.close { float: right; font-size: 28px; cursor: pointer; }
+.close:hover { color: #f0a500; }
+.food-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+.food-table th, .food-table td { padding: 8px; text-align: left; border-bottom: 1px solid #ddd; }
+body.dark-mode .food-table td { border-bottom-color: #444; }
+.edit, .delete { padding: 4px 12px; margin: 2px; border-radius: 15px; border: none; cursor: pointer; }
+.edit { background: #f0a500; }
+.delete { background: #e74c3c; color: white; }
+.login-info { background: #fff3cd; padding: 12px; border-radius: 12px; margin-top: 15px; text-align: center; font-size: 14px; }
+body.dark-mode .login-info { background: #2d2a1a; color: #f0a500; }
+@media (max-width: 700px) {
+    .navbar { flex-direction: column; gap: 15px; }
+    .page h2 { font-size: 26px; }
+    .two-cols { flex-direction: column; }
+}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="navbar">
+        <div class="logo">Nush Milliy Taom</div>
+        <ul class="nav-links">
+            <li><a onclick="scrollToSection('home')">Bosh sahifa</a></li>
+            <li><a onclick="scrollToSection('menu')">Taomlar</a></li>
+            <li><a onclick="scrollToSection('about')">Tarix</a></li>
+            <li><a onclick="scrollToSection('contact')">Aloqa</a></li>
+            <li><button class="admin-open" id="adminBtn">Admin</button></li>
+        </ul>
+        <button class="dark-toggle" id="darkBtn"> Dark mode</button>
+    </div>
+
+    <!-- PAGE 1: BOSH SAHIFA -->
+    <div id="home" class="page">
+        <h2>Nush Milliy Taom</h2>
+        <img src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="O'zbek taomlari" class="main-img">
+        <div class="card">
+            <p style="font-size:18px;line-height:1.5;">Nush Milliy Taom – 2005 yildan beri o'zbek milliy oshxonasining eng yaxshi an'analarini saqlab keladi. Bizning taomlarimiz faqat tabiiy mahsulotlardan va qadimiy retseptlar asosida tayyorlanadi.</p>
+        </div>
+        <div class="two-cols">
+            <div class="card">
+                <h3>Sifat kafolati</h3>
+                <p>Barcha mahsulotlar fermer xo'jaliklaridan olinadi. Hech qanday kimyoviy qo'shimchalar ishlatilmaydi.</p>
+            </div>
+            <div class="card">
+                <h3>2024 eng yaxshi restoran</h3>
+                <p>O'zbekiston milliy restoranlar tanlovida g'olib bo'lganmiz. 10 mingdan ortiq mijoz mamnun.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: MENU (TAOMLAR) - RASM O'RNIGA TOLIQ TAOM NOMI -->
+    <div id="menu" class="page">
+        <h2>Bizning taomlar</h2>
+        <div id="foodsContainer" class="food-grid"></div>
+    </div>
+
+    <!-- PAGE 3: TARIX VA FILIALLAR -->
+    <div id="about" class="page">
+        <h2>Tariximiz va filiallar</h2>
+        <div class="card">
+            <h3>Restoran tarixi</h3>
+            <p>Nush Milliy Taom 2005 yilda Toshkentning qadimgi mahallalaridan birida ochilgan. Asoschi Rustam Nurmatov buvisining retseptlari asosida milliy taomlarni qayta tiklagan. 20 yil ichida restoran 6 ta filialga ega bo'ldi.</p>
+        </div>
+        <div class="card">
+            <h3>Filiallarimiz</h3>
+            <ul class="filial-list">
+                <li>Toshkent, Chilonzor, Olmazor ko'chasi 17</li>
+                <li>Toshkent, Yunusobod, Shifokorlar 4</li>
+                <li>Samarqand, Registon ko'chasi 12</li>
+                <li>Buxoro, Labihovuz yoni, M.Ikbol 8</li>
+                <li>Farg'ona, Navoiy 25</li>
+                <li>Xorazm, Urganch, Al-Xorazmiy 15</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Qo'shimcha ma'lumot</h3>
+            <p>Menyuda 50 dan ortiq milliy taomlar. Har dam olish kuni jonli musiqa. Oilaviy tadbirlar va to'ylar uchun alohida xonalar mavjud. Barcha filiallarda Wi-Fi va avtoturargoh bepul.</p>
+        </div>
+    </div>
+
+    <!-- PAGE 4: ALOQA -->
+    <div id="contact" class="page">
+        <h2>Bog'lanish</h2>
+        <div class="contact-grid">
+            <div class="card">
+                <h3>Telefon</h3>
+                <p class="big-phone">+998 71 200 88 99</p>
+                <p>+998 90 555 77 44 (yetkazib berish)</p>
+                <hr>
+                <h3>Email</h3>
+                <p>info@nushmilliy.uz</p>
+            </div>
+            <div class="card">
+                <h3>Ijtimoiy tarmoqlar</h3>
+                <div class="social-links">
+                    <a href="https://t.me/nushmilliy" target="_blank">
+                        <img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
+                    </a>
+                    <a href="https://instagram.com/nushmilliy" target="_blank">
+                        <img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram">
+                    </a>
+                    <a href="https://facebook.com/nushmilliy" target="_blank">
+                        <img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook">
+                    </a>
+                    <a href="https://youtube.com/@nushmilliy" target="_blank">
+                        <img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/4/42/YouTube_icon_%282013-2017%29.png" alt="YouTube">
+                    </a>
+                </div>
+                <hr>
+                <h3>Bosh ofis</h3>
+                <p>Toshkent, Mirobod, Nush ko'chasi 2</p>
+                <p>Ish vaqti: 09:00 - 23:00 (har kuni)</p>
+            </div>
+            <div class="card">
+                <h3>Xabar qoldirish</h3>
+                <form id="contactForm">
+                    <input type="text" id="userName" placeholder="Ismingiz" required>
+                    <input type="email" id="userEmail" placeholder="Email" required>
+                    <textarea id="userMessage" rows="3" placeholder="Xabar matni" required></textarea>
+                    <button type="submit">Yuborish</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>2025 Nush Milliy Taom | Barcha huquqlar himoyalangan</p>
+    </footer>
+</div>
+
+<!-- Admin modal -->
+<div id="adminModal" class="modal">
+    <div class="modal-box">
+        <span class="close" id="closeModal">&times;</span>
+        <h3>Admin panelga kirish</h3>
+        <input type="text" id="loginUser" placeholder="Username">
+        <input type="password" id="loginPass" placeholder="Parol">
+        <button id="doLogin" style="width:100%;margin-top:10px;">Kirish</button>
+        <div class="login-info">
+             Kirish ma'lumotlari: <strong>admin</strong> / <strong>admin123</strong>
+        </div>
+        <div id="adminContent" style="display:none;margin-top:20px;">
+            <hr>
+            <h4> Taomlarni boshqarish</h4>
+            <button id="addNewFood" style="width:100%;margin:10px 0;">+ Yangi taom qo'shish</button>
+            <div id="adminFoodList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Food modal -->
+<div id="foodModal" class="modal">
+    <div class="modal-box">
+        <span class="close" id="closeFoodModal">&times;</span>
+        <h3 id="foodModalTitle">Yangi taom</h3>
+        <input type="text" id="foodName" placeholder="Taom nomi">
+        <input type="text" id="foodPrice" placeholder="Narxi (masalan: 45 000 so'm)">
+        <textarea id="foodIngredients" rows="3" placeholder="Tarkibi (masalan: Guruch, go'sht, sabzi)"></textarea>
+        <input type="text" id="foodImage" placeholder="Rasm URL (ixtiyoriy)">
+        <button id="saveFoodBtn" style="width:100%;margin-top:15px;">Saqlash</button>
+    </div>
+</div>
+
+<script>
+// TAOMLAR (6 ta)
+let taomlar = [
+    { id: 1, nom: "Samarqand oshi", narxi: "45 000 so'm", tarkibi: "Guruch, qo'zi go'shti, sabzi, nohut, mayiz", rasm: "" },
+    { id: 2, nom: "Qozon kebab", narxi: "58 000 so'm", tarkibi: "Dana go'shti, kartoshka, sabzi, qalampir", rasm: "" },
+    { id: 3, nom: "Tandir kabob", narxi: "42 000 so'm", tarkibi: "Qo'zi go'shti, piyoz, zira, tandirda pishirilgan", rasm: "" },
+    { id: 4, nom: "Norin", narxi: "42 000 so'm", tarkibi: "Qo'zi go'shti, xomir, qazi, piyoz", rasm: "" },
+    { id: 5, nom: "Tandir somsa", narxi: "13 000 so'm", tarkibi: "Qo'zi go'shti, piyoz, zira, kunjut", rasm: "" },
+    { id: 6, nom: "Beshbarmaq", narxi: "55 000 so'm", tarkibi: "Qo'y go'shti, keng xamir varaqlari, piyoz, qaynatilgan go'sht suvi", rasm: "" }
+];
+
+let keyingiId = 7;
+let adminKirgan = false;
+let tahrirlanayotganId = null;
+
+// RASM O'RNIGA TOLIQ TAOM NOMI
+function nomQutisi(taom) {
+    return `<div class="food-name-box"> ${taom.nom}</div>`;
+}
+
+// localStorage
+const DATA_VERSION = "v8";
+function yuklaTaomlar() {
+    if (localStorage.getItem('nush_version') !== DATA_VERSION) {
+        localStorage.removeItem('nush_taomlar');
+        localStorage.setItem('nush_version', DATA_VERSION);
+        saqlaTaomlar();
+        return;
+    }
+    let s = localStorage.getItem('nush_taomlar');
+    if (s) {
+        let storedTaomlar = JSON.parse(s);
+        if (storedTaomlar.length > 0) {
+            taomlar = storedTaomlar;
+            keyingiId = Math.max(...taomlar.map(t => t.id), 0) + 1;
+        }
+    } else {
+        saqlaTaomlar();
+    }
+}
+function saqlaTaomlar() {
+    localStorage.setItem('nush_taomlar', JSON.stringify(taomlar));
+}
+
+// Menyu chiqarish - RASM O'RNIGA TOLIQ TAOM NOMI
+function chiqarMenyu() {
+    let c = document.getElementById('foodsContainer');
+    if (!c) return;
+    c.innerHTML = taomlar.map(t => `
+        <div class="food-item">
+            ${nomQutisi(t)}
+            <div class="food-title">
+                <span> ${t.nom}</span>
+                <span class="price">${t.narxi}</span>
+            </div>
+            <p><strong> Tarkibi:</strong> ${t.tarkibi}</p>
+        </div>`).join('');
+}
+
+// Admin ro'yxati
+function chiqarAdminList() {
+    let c = document.getElementById('adminFoodList');
+    if (!c) return;
+    c.innerHTML = '<table class="food-table"><tr><th>Nomi</th><th>Narxi</th><th>Tarkibi</th><th></th></tr>' +
+        taomlar.map(t => `<tr>
+              <td><strong>${t.nom}</strong></td>
+              <td style="color:#f0a500;">${t.narxi}</td>
+              <td style="font-size:13px;">${t.tarkibi.substring(0, 40)}${t.tarkibi.length > 40 ? '...' : ''}</td>
+              <td>
+                <button class="edit" onclick="tahrirlash(${t.id})">✏️</button>
+                <button class="delete" onclick="ochirish(${t.id})">🗑️</button>
+              </td>
+            </tr>`).join('') + '</table>';
+}
+
+window.tahrirlash = function(id) {
+    let t = taomlar.find(x => x.id === id);
+    if (!t) return;
+    tahrirlanayotganId = id;
+    document.getElementById('foodModalTitle').innerText = "✏️ Taomni tahrirlash";
+    document.getElementById('foodName').value = t.nom;
+    document.getElementById('foodPrice').value = t.narxi;
+    document.getElementById('foodIngredients').value = t.tarkibi;
+    document.getElementById('foodImage').value = t.rasm || '';
+    document.getElementById('foodModal').style.display = 'flex';
+};
+
+window.ochirish = function(id) {
+    if (!confirm(" O'chirmoqchimisiz?")) return;
+    taomlar = taomlar.filter(t => t.id !== id);
+    saqlaTaomlar(); chiqarMenyu();
+    if (adminKirgan) chiqarAdminList();
+};
+
+function saqlashTaom() {
+    let nom     = document.getElementById('foodName').value.trim();
+    let narxi   = document.getElementById('foodPrice').value.trim();
+    let tarkibi = document.getElementById('foodIngredients').value.trim();
+    let rasm    = document.getElementById('foodImage').value.trim();
+    if (!nom || !narxi || !tarkibi) { alert("❌ Barcha maydonlarni to'ldiring!"); return; }
+    if (tahrirlanayotganId) {
+        let i = taomlar.findIndex(t => t.id === tahrirlanayotganId);
+        if (i !== -1) taomlar[i] = { ...taomlar[i], nom, narxi, tarkibi, rasm };
+        tahrirlanayotganId = null;
+    } else {
+        taomlar.push({ id: keyingiId++, nom, narxi, tarkibi, rasm });
+    }
+    saqlaTaomlar(); chiqarMenyu();
+    if (adminKirgan) chiqarAdminList();
+    document.getElementById('foodModal').style.display = 'none';
+    document.getElementById('foodName').value = '';
+    document.getElementById('foodPrice').value = '';
+    document.getElementById('foodIngredients').value = '';
+    document.getElementById('foodImage').value = '';
+}
+
+// Smooth scroll
+function scrollToSection(sectionId) {
+    const element = document.getElementById(sectionId);
+    if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+// Dark mode
+let darkBtn = document.getElementById('darkBtn');
+darkBtn.onclick = function() {
+    document.body.classList.toggle('dark-mode');
+    let on = document.body.classList.contains('dark-mode');
+    localStorage.setItem('darkMode', on ? 'on' : 'off');
+    darkBtn.innerHTML = on ? ' Light mode' : ' Dark mode';
+};
+if (localStorage.getItem('darkMode') === 'on') {
+    document.body.classList.add('dark-mode');
+    darkBtn.innerHTML = ' Light mode';
+}
+
+// Admin panel
+let adminModal   = document.getElementById('adminModal');
+let foodModal    = document.getElementById('foodModal');
+let adminContent = document.getElementById('adminContent');
+
+document.getElementById('adminBtn').onclick = function() {
+    if (adminKirgan) {
+        document.getElementById('loginUser').style.display = 'none';
+        document.getElementById('loginPass').style.display = 'none';
+        document.getElementById('doLogin').style.display = 'none';
+        document.querySelector('.login-info').style.display = 'none';
+        adminContent.style.display = 'block';
+        chiqarAdminList();
+    } else {
+        document.getElementById('loginUser').style.display = 'block';
+        document.getElementById('loginPass').style.display = 'block';
+        document.getElementById('doLogin').style.display = 'block';
+        document.querySelector('.login-info').style.display = 'block';
+        adminContent.style.display = 'none';
+    }
+    adminModal.style.display = 'flex';
+};
+document.getElementById('closeModal').onclick    = () => adminModal.style.display = 'none';
+document.getElementById('closeFoodModal').onclick = () => foodModal.style.display = 'none';
+
+document.getElementById('doLogin').onclick = function() {
+    if (document.getElementById('loginUser').value === 'admin' && document.getElementById('loginPass').value === 'admin123') {
+        adminKirgan = true;
+        document.getElementById('loginUser').style.display = 'none';
+        document.getElementById('loginPass').style.display = 'none';
+        document.getElementById('doLogin').style.display = 'none';
+        document.querySelector('.login-info').style.display = 'none';
+        adminContent.style.display = 'block';
+        chiqarAdminList();
+    } else { 
+        alert(" Xato! Login: admin, Parol: admin123"); 
+    }
+};
+
+document.getElementById('addNewFood').onclick = function() {
+    tahrirlanayotganId = null;
+    document.getElementById('foodModalTitle').innerText = "➕ Yangi taom qo'shish";
+    document.getElementById('foodName').value = '';
+    document.getElementById('foodPrice').value = '';
+    document.getElementById('foodIngredients').value = '';
+    document.getElementById('foodImage').value = '';
+    foodModal.style.display = 'flex';
+};
+document.getElementById('saveFoodBtn').onclick = saqlashTaom;
+
+window.onclick = function(e) {
+    if (e.target === adminModal) adminModal.style.display = 'none';
+    if (e.target === foodModal)  foodModal.style.display  = 'none';
+};
+
+// Contact form - hech narsa chiqmaydi
+document.getElementById('contactForm').onsubmit = function(e) {
+    e.preventDefault();
+    this.reset();
+};
+
+// Start
+yuklaTaomlar();
+chiqarMenyu();
+</script>
+</body>
+</html>
